@@ -4,10 +4,12 @@ A batch data engineering project built on Hadoop and Apache Hive. It turns raw s
 
 ## Architecture
 
+```
 CSV -> HDFS -> raw_sales (external table, bronze)
     -> stg_sales (cleaned, ORC, silver)
     -> fact_sales (partitioned by year, month) + dim_product + dim_customer
     -> gold_monthly_revenue, gold_category_revenue, gold_top_customers (gold)
+```
 
 ## Tech stack
 
