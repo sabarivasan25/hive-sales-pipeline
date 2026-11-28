@@ -32,3 +32,19 @@ Hadoop 3.3.6, Hive 3.1.3, HiveQL, ORC storage, dynamic partitioning, window func
 - sql/ : the four HiveQL stages
 - run_pipeline.sh : runs all stages in order
 - sales.csv : sample input data
+
+## Sample results
+
+| Month (2025) | Revenue |
+|--------------|---------|
+| Jan | 540.0 |
+| Feb | 682.5 |
+| Mar | 1300.0 |
+
+| Category | Revenue |
+|----------|---------|
+| ELECTRONICS | 2250.0 |
+| CLOTHING | 160.0 |
+| BOOKS | 112.5 |
+
+Top customer per country: C1 (India, 620.0), C5 (USA, 1000.0), C4 (UK, 62.5).
