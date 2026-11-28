@@ -25,9 +25,9 @@ Hadoop 3.3.6, Hive 3.1.3, HiveQL, ORC storage, dynamic partitioning, window func
 
 | Layer | Rows |
 |-------|------|
-| raw_sales | 10 |
-| stg_sales | 8 |
-| Rejected | 2 (missing customer_id, negative quantity) |
+| raw_sales | 500 |
+| stg_sales | 452 |
+| Rejected | 48 (missing customer_id, zero or negative quantity, negative price) |
 
 ## Project structure
 
