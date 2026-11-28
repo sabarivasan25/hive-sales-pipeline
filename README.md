@@ -68,3 +68,9 @@ Top customer per country: C1 (India, 620.0), C5 (USA, 1000.0), C4 (UK, 62.5).
 - Run on a real dataset (Online Retail, about 540K rows)
 - Add an Airflow schedule
 - Add a Spark SQL version of the gold layer
+```
+CSV -> HDFS -> raw_sales (external table, bronze)
+    -> stg_sales (cleaned, ORC, silver)
+    -> fact_sales (partitioned by year, month) + dim_product + dim_customer
+    -> gold_monthly_revenue, gold_category_revenue, gold_top_customers (gold)
+```
