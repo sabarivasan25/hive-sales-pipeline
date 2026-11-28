@@ -48,3 +48,23 @@ Hadoop 3.3.6, Hive 3.1.3, HiveQL, ORC storage, dynamic partitioning, window func
 | BOOKS | 112.5 |
 
 Top customer per country: C1 (India, 620.0), C5 (USA, 1000.0), C4 (UK, 62.5).
+
+## Design decisions
+
+- **External table for raw data:** dropping the table never deletes the source files.
+- **ORC storage:** columnar and compressed, so queries read less data than with text files.
+- **Partitioning by year and month:** queries that filter on a month read only that partition.
+- **Cleaning in a separate silver layer:** raw data is never modified, so the pipeline can be rerun safely.
+- **DROP TABLE IF EXISTS in each script:** every stage can be rerun without errors.
+
+## Data quality rules
+
+- customer_id must not be empty
+- quantity must be greater than 0
+- price must be greater than 0
+
+## Future improvements
+
+- Run on a real dataset (Online Retail, about 540K rows)
+- Add an Airflow schedule
+- Add a Spark SQL version of the gold layer
