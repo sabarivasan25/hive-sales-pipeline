@@ -76,3 +76,12 @@ CSV -> HDFS -> raw_sales (external table, bronze)
     -> fact_sales (partitioned by year, month) + dim_product + dim_customer
     -> gold_monthly_revenue, gold_category_revenue, gold_top_customers (gold)
 ```
+
+## PySpark ETL (Kaggle Online Retail II)
+
+- Dataset: Online Retail II UCI (Kaggle), 1,067,371 rows
+- Script: pyspark/retail_etl.py (Bronze, Silver, Gold tables in Hive database retail_db)
+- Cleaning: null Customer ID, quantity or price <= 0, cancelled invoices (C prefix)
+- Result: 1,067,371 raw rows, 805,549 clean rows, 261,822 rejected
+- PySpark connects to Hive through a standalone metastore service (thrift port 9083)
+- Validated: Spark clean row count matches an independent Python check
