@@ -37,19 +37,17 @@ Hadoop 3.3.6, Hive 3.1.3, HiveQL, ORC storage, dynamic partitioning, window func
 
 ## Sample results
 
-| Month (2025) | Revenue |
-|--------------|---------|
-| Jan | 540.0 |
-| Feb | 682.5 |
-| Mar | 1300.0 |
+Hive pipeline on the 500-row sample (452 clean rows):
 
 | Category | Revenue |
 |----------|---------|
-| ELECTRONICS | 2250.0 |
-| CLOTHING | 160.0 |
-| BOOKS | 112.5 |
+| ELECTRONICS | 269310.0 |
+| CLOTHING | 36450.0 |
+| BOOKS | 9062.5 |
 
-Top customer per country: C1 (India, 620.0), C5 (USA, 1000.0), C4 (UK, 62.5).
+Monthly revenue (2025) ranges from 11847.5 (Jul) to 43110.0 (Aug); total 314822.5.
+
+Top customer per country: C14 (Canada, 13932.5), C8 (Germany, 18420.0), C10 (India, 14532.5), C17 (UK, 18132.5), C21 (USA, 15755.0).
 
 ## Design decisions
 
