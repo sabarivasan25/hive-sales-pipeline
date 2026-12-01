@@ -83,3 +83,9 @@ CSV -> HDFS -> raw_sales (external table, bronze)
 - Result: 1,067,371 raw rows, 805,549 clean rows, 261,822 rejected
 - PySpark connects to Hive through a standalone metastore service (thrift port 9083)
 - Validated: Spark clean row count matches an independent Python check
+
+## Airflow orchestration
+
+- DAG: airflow/dags/sales_pipeline_dag.py (sales_hive_spark_pipeline)
+- Task 1 runs the Hive pipeline, task 2 runs the PySpark ETL on Kaggle Online Retail II
+- Test: airflow dags test sales_hive_spark_pipeline
