@@ -14,7 +14,7 @@ with DAG(
 
     hive_pipeline = BashOperator(
         task_id="run_hive_pipeline",
-        bash_command=f"cd {PROJECT} && ./run_pipeline.sh",
+        bash_command=f"cd {PROJECT} && ./run_pipeline.sh ",
     )
 
     pyspark_etl = BashOperator(
@@ -22,8 +22,7 @@ with DAG(
         bash_command=(
             f"cd {PROJECT} && "
             "/home/vasan/pyspark-env/bin/spark-submit --driver-memory 2g "
-            "pyspark/retail_etl.py 2>&1 | grep -E 'RAW ROWS|Traceback|Error' ; "
-            "test ${PIPESTATUS[0]} -eq 0"
+            "pyspark/retail_etl.py"
         ),
     )
 
