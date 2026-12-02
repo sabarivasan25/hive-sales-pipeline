@@ -20,9 +20,11 @@ with DAG(
     pyspark_etl = BashOperator(
         task_id="run_pyspark_etl",
         bash_command=(
+            "env -i HOME=/home/vasan PATH=/usr/bin:/bin "
+            "JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java))) "
+            "bash -c 'source /home/vasan/pyspark-env/bin/activate && "
             f"cd {PROJECT} && "
-            "/home/vasan/pyspark-env/bin/spark-submit --driver-memory 2g "
-            "pyspark/retail_etl.py"
+            "spark-submit --driver-memory 2g pyspark/retail_etl.py'"
         ),
     )
 
