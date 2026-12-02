@@ -4,3 +4,5 @@ derby.log
 nohup.out
 data/
 sales_backup_*.csv
+__pycache__/
+spark-warehouse/

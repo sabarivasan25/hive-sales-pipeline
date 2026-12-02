@@ -8,6 +8,8 @@ spark = (SparkSession.builder
          .getOrCreate())
 
 spark.sql("CREATE DATABASE IF NOT EXISTS retail_db")
+for t in ["bronze_retail", "silver_retail"]:
+    spark.sql(f"DROP TABLE IF EXISTS retail_db.{t}")
 
 # Bronze: raw read
 raw = (spark.read.csv("hdfs://localhost:9000/project/retail/raw/online_retail_II.csv",

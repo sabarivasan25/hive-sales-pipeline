@@ -89,3 +89,8 @@ CSV -> HDFS -> raw_sales (external table, bronze)
 - DAG: airflow/dags/sales_pipeline_dag.py (sales_hive_spark_pipeline)
 - Task 1 runs the Hive pipeline, task 2 runs the PySpark ETL on Kaggle Online Retail II
 - Test: airflow dags test sales_hive_spark_pipeline
+
+## Python connectivity (PyHive)
+
+- Script: python/hive_query.py
+- Connects to HiveServer2 (port 10000) from Python using PyHive and queries the gold tables
