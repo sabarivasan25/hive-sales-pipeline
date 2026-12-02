@@ -94,3 +94,9 @@ CSV -> HDFS -> raw_sales (external table, bronze)
 
 - Script: python/hive_query.py
 - Connects to HiveServer2 (port 10000) from Python using PyHive and queries the gold tables
+
+## Databricks (Medallion on Unity Catalog)
+
+- Notebook: databricks/retail_medallion_etl.py
+- Same Kaggle Online Retail II data in a Unity Catalog volume; bronze, silver and gold tables
+- Results match the local runs: 1,067,371 raw rows, 805,549 clean rows
