@@ -100,3 +100,30 @@ CSV -> HDFS -> raw_sales (external table, bronze)
 - Notebook: databricks/retail_medallion_etl.py
 - Same Kaggle Online Retail II data in a Unity Catalog volume; bronze, silver and gold tables
 - Results match the local runs: 1,067,371 raw rows, 805,549 clean rows
+
+## Airflow + Databricks Integration
+
+The Bronze/Silver/Gold medallion pipeline runs as a Databricks Job, which is triggered from Airflow.
+
+**Flow:** Airflow DAG -> `DatabricksRunNowOperator` -> Databricks Job -> notebook `retail_medallion_etl` (Bronze -> Silver -> Gold)
+
+| Item | Value |
+|------|-------|
+| DAG id | `databricks_medallion_pipeline` |
+| DAG file | `airflow/dags/databricks_job_dag.py` |
+| Operator | `DatabricksRunNowOperator` |
+| Airflow connection | `databricks_default` (host = workspace URL, password = personal access token) |
+| Databricks Job | `bronze_silver_gold` (serverless notebook task) |
+
+### Setup steps
+1. Create a Databricks Job with a notebook task pointing to `retail_medallion_etl`, and note the Job ID.
+2. Generate a personal access token in Databricks (Settings -> Developer -> Access tokens).
+3. Install the provider in the Airflow environment:
+   `uv pip install apache-airflow-providers-databricks`
+4. Add the Airflow connection (do not commit the token):
+   `airflow connections add databricks_default --conn-type databricks --conn-host <workspace-url> --conn-password "<token>"`
+5. Put the Job ID in `databricks_job_dag.py` (`job_id=...`), copy the file into the Airflow `dags` folder, then trigger the DAG from the Airflow UI or run:
+   `airflow dags test databricks_medallion_pipeline`
+
+### Result
+Triggering the DAG creates a new run of the Databricks Job. The Airflow task `run_databricks_job` waits for the run and turns green when the Databricks run succeeds.
